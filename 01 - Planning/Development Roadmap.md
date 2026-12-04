@@ -92,90 +92,56 @@
 
 # Phase 3 — Spring Security & User Management
 
-**Status:** Not Started
+**Status:** In-progress
 
 ## 3.1 Security Fundamentals
 
-- Understand authentication vs authorization
-    
-- Understand Spring Security architecture
-    
-- Understand SecurityFilterChain
-    
-- Understand password hashing
-    
-- Understand BCrypt
-    
-- Understand security filters and request processing
-    
-- Evaluate session-based vs token-based authentication
-    
+- [x] Understand authentication vs authorization
+- [x] Understand Spring Security architecture
+- [x] Understand SecurityFilterChain
+- [x] Understand password hashing
+- [x] Understand BCrypt
+- [x] Understand security filters and request processing
+- [x] Evaluate session-based vs token-based authentication
 
 ## 3.2 User Management
 
-- Implement User entity
-    
-- Implement User Repository
-    
-- Define user roles
-    
-- Implement registration DTOs
-    
-- Implement registration validation
-    
-- Implement user registration service
-    
-- Implement password hashing
-    
-- Implement registration endpoint
-    
-- Prevent public assignment of privileged roles
-    
+- [x] Implement User entity
+- [x] Implement User Repository
+- [x] Define user roles
+- [x] Implement registration DTOs
+- [x] Implement registration validation
+- [x] Implement user registration service
+- [x] Implement password hashing
+- [x] Implement registration endpoint
+- [x] Prevent public assignment of privileged roles
 
 ## 3.3 Authentication
 
-- Configure Spring Security
-    
-- Implement login
-    
-- Implement logout
-    
-- Configure authentication mechanism
-    
-- Implement authentication failure handling
-    
-- Secure protected endpoints
-    
+- [x] Configure Spring Security
+- [x] Implement login
+- [x] Implement logout
+- [x] Configure authentication mechanism
+- [x] Implement authentication failure handling
+- [x] Secure protected endpoints
 
 ## 3.4 Authorization
 
-- Implement user-specific data ownership
-    
-- Prevent unauthorized access to other users' records
-    
-- Configure authorization rules
-    
-- Implement appropriate access-denied handling
-    
+- [ ] Implement user-specific data ownership
+- [ ] Prevent unauthorized access to other users' records
+- [ ] Configure authorization rules
+- [ ] Implement appropriate access-denied handling
 
 ## 3.5 Security Testing
 
-- Test registration
-    
-- Test duplicate email handling
-    
-- Test password hashing
-    
-- Test login success and failure
-    
-- Test protected endpoints
-    
-- Test authorization boundaries
-    
+- [x] Test registration
+- [x] Test duplicate email handling
+- [x] Test password hashing
+- [x] Test login success and failure
+- [x] Test protected endpoints
+- [ ] Test authorization boundaries
 
 **Deliverable:** Functional user registration and authentication system.
-
-**Estimated effort:** 5–8 days
 
 ---
 
