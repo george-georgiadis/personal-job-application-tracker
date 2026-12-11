@@ -1,16 +1,16 @@
+# Development Roadmap
 
 **Version:** 1.0  
-**Status:** Active  
-**Source of Truth:** This document tracks the official development progress of the project.
+**Source of Truth:** This document tracks the official development tasks and progress of the project.
 
 ---
 
 # Phase 0 — Project Initialization
 
-**Status:** Completed
-
 - [x] Create GitHub repository
-- [x] Clone repository locally
+- [x] Initialize local Git repository and connect GitHub remote
+- [x] Verify local repository and Git history
+- [ ] Create initial README.md
 - [x] Generate Spring Boot project using Spring Initializr
 - [x] Configure Maven and project dependencies
 - [x] Configure PostgreSQL using Docker Compose
@@ -26,8 +26,6 @@
 
 # Phase 1 — Project Documentation
 
-**Status:** Completed
-
 - [x] Define project objectives and scope 
 - [x] Define functional requirements
 - [x] Define non-functional requirements
@@ -35,33 +33,31 @@
 - [x] Define MVP scope
 - [x] Create PRD v1.0
 - [x] Create Development Roadmap
-- [x] Review and finalize project documentation 
-- [x] Commit project documentation and Obsidian configuration changes
+- [ ] Review and finalize project documentation
+- [ ] Commit project documentation and Obsidian configuration changes
 
 **Deliverables:**
 
-- [x] `- `Product Requirements Document (PRD).md`` 
-- [x] `- `Development Roadmap.md``
-
+- [x] Product Requirements Document (PRD).md
+- [x] Development Roadmap.md
 
 ---
 
 # Phase 2 — Architecture & Database Design
 
-**Status:** Completed
-
 ## 2.1 Application Architecture
 
-- [x] Understand layered architecture
-- [x] Define Controller, Service and Repository responsibilities
-- [x] Define package structure
-- [x] Define DTO strategy
-- [x] Define entity relationships
-- [x] Define exception handling strategy
+- [ ] Understand layered architecture
+- [ ] Define Controller, Service and Repository responsibilities
+- [ ] Define package structure
+- [ ] Define DTO strategy
+- [ ] Define entity relationships
+- [ ] Define exception handling strategy
 
 ## 2.2 Database Design
 
 - [x] Design User entity
+- [x] Design Company entity
 - [x] Design JobApplication entity
 - [x] Design ApplicationStatusHistory entity
 - [x] Design Interview entity
@@ -87,12 +83,9 @@
 - [x] ER diagram
 - [x] Initial database design
 
-
 ---
 
 # Phase 3 — Spring Security & User Management
-
-**Status:** In-progress
 
 ## 3.1 Security Fundamentals
 
@@ -145,448 +138,321 @@
 
 ---
 
-# Phase 4 — Core Backend: Job Applications
+# Phase 4 — Core Backend: Companies & Job Applications
 
-**Status:** Not Started
+## 4.1 Company Management
 
-## 4.1 Domain Model
+### Domain Model
 
-- Implement JobApplication entity
-    
-- Implement application status representation
-    
-- Associate applications with users
-    
-- Implement JPA Repository
-    
-- Define application DTOs
-    
+- [x] Implement Company entity
+- [x] Associate each Company with its owning User
+- [x] Implement Company Repository
+- [x] Define Company DTOs
 
-## 4.2 Business Logic
+### Business Logic
 
-- Implement application creation
-    
-- Implement application retrieval
-    
-- Implement application update
-    
-- Implement application deletion
-    
-- Implement application validation
-    
-- Implement Wishlist management
-    
-- Implement Wishlist-to-Applied transition
-    
-- Validate Application Date when transitioning to APPLIED
-    
-- Implement application status updates
-    
+- [x] Implement company creation
+- [x] Implement company retrieval scoped to the authenticated user
+- [x] Implement company update
+- [x] Implement company activation and deactivation
+- [x] Validate company data
+- [x] Prevent duplicate company names for the same user, ignoring case
+- [ ] Prevent selecting inactive companies for new applications
+- [ ] Preserve existing application associations when a company is deactivated
+- [ ] Prevent permanent deletion while the company is associated with applications
 
-## 4.3 Status History
+### REST API
 
-- Implement ApplicationStatusHistory entity
-    
-- Automatically record status changes
-    
-- Record previous and new status
-    
-- Record date and time
-    
-- Implement status history retrieval
-    
+- [x] Implement Company Controller and REST endpoints
+- [x] Apply authenticated-user ownership restrictions
 
-## 4.4 REST API
+### Testing
 
-- Implement Job Application Controller
-    
-- Define REST endpoints
-    
-- Implement appropriate HTTP status codes
-    
-- Test application CRUD operations
-    
-- Test status transitions
-    
+- [x] Test company CRUD and activation/deactivation
+- [x] Test duplicate-name handling
+- [x] Test user ownership boundaries
+- [ ] Test deletion restrictions for companies linked to applications
+- [ ] Test inactive-company restrictions when creating applications
+- [ ] Test preservation of existing application associations after company deactivation
 
-**Deliverable:** Functional Job Application REST API.
+## 4.2 JobApplication Domain Model
 
-**Estimated effort:** 6–9 days
+- [ ] Implement JobApplication entity
+- [ ] Implement application status representation
+- [ ] Associate applications with their owning users
+- [ ] Associate applications with a Company owned by the same user
+- [ ] Implement JPA Repository
+- [ ] Define application DTOs
+
+## 4.3 JobApplication Business Logic
+
+- [ ] Implement application creation
+- [ ] Implement application retrieval
+- [ ] Implement application update
+- [ ] Implement application deletion
+- [ ] Implement application validation
+- [ ] Implement Wishlist management
+- [ ] Implement Wishlist-to-Applied transition
+- [ ] Validate Application Date when transitioning to APPLIED
+- [ ] Implement application status updates
+- [ ] Enforce user ownership and same-owner Company association
+
+## 4.4 Status History
+
+- [ ] Implement ApplicationStatusHistory entity
+- [ ] Automatically record status changes
+- [ ] Record previous and new status
+- [ ] Record date and time
+- [ ] Implement status history retrieval
+
+## 4.5 REST API
+
+- [ ] Implement Job Application Controller
+- [ ] Define REST endpoints
+- [ ] Implement appropriate HTTP status codes
+
+## 4.6 Testing
+
+- [ ] Test application CRUD operations
+- [ ] Test application validation
+- [ ] Test Wishlist management and Wishlist-to-Applied transition
+- [ ] Test application status updates and status history
+- [ ] Test user ownership and Company ownership boundaries
+- [ ] Test application deletion and dependent-record handling
+
+**Deliverable:** Functional Company and Job Application REST APIs.
 
 ---
 
 # Phase 5 — Interviews & Follow-ups
 
-**Status:** Not Started
-
 ## 5.1 Interview Management
 
-- Implement Interview entity
-    
-- Associate interviews with applications
-    
-- Implement Interview Repository
-    
-- Implement Interview Service
-    
-- Implement interview creation
-    
-- Implement interview retrieval
-    
-- Implement interview updates
-    
-- Implement interview deletion
-    
-- Implement interview validation
-    
+- [ ] Implement Interview entity
+- [ ] Associate interviews with applications
+- [ ] Implement Interview Repository
+- [ ] Implement Interview Service
+- [ ] Implement interview creation
+- [ ] Implement interview retrieval
+- [ ] Implement interview updates
+- [ ] Implement interview deletion
+- [ ] Implement interview validation
+- [ ] Implement Interview Controller and REST endpoints
 
 ## 5.2 Follow-up Management
 
-- Implement FollowUp entity
-    
-- Associate follow-ups with applications
-    
-- Implement FollowUp Repository
-    
-- Implement FollowUp Service
-    
-- Implement follow-up creation
-    
-- Implement follow-up retrieval
-    
-- Implement follow-up updates
-    
-- Implement follow-up completion
-    
-- Support feedback requests for rejected applications
-    
+- [ ] Implement FollowUp entity
+- [ ] Associate follow-ups with applications
+- [ ] Implement FollowUp Repository
+- [ ] Implement FollowUp Service
+- [ ] Implement follow-up creation
+- [ ] Implement follow-up retrieval
+- [ ] Implement follow-up updates
+- [ ] Implement follow-up completion
+- [ ] Support feedback requests for rejected applications
+- [ ] Implement Follow-up Controller and REST endpoints
 
 ## 5.3 Testing
 
-- Test interview operations
-    
-- Test follow-up operations
-    
-- Test application associations
-    
-- Test user ownership restrictions
-    
+- [ ] Test interview operations
+- [ ] Test interview validation
+- [ ] Test follow-up operations
+- [ ] Test follow-up completion and feedback recording
+- [ ] Test application associations
+- [ ] Test user ownership restrictions
 
 **Deliverable:** Complete interview and follow-up management.
-
-**Estimated effort:** 4–6 days
 
 ---
 
 # Phase 6 — Document Management
 
-**Status:** Not Started
-
 ## 6.1 Java File Handling
 
-- Understand Java File I/O
-    
-- Understand `java.nio.file`
-    
-- Understand file paths and directories
-    
-- Understand file storage and retrieval
-    
-- Understand Spring MultipartFile
-    
-- Understand file validation and security
-    
+- [ ] Understand Java File I/O
+- [ ] Understand `java.nio.file`
+- [ ] Understand file paths and directories
+- [ ] Understand file storage and retrieval
+- [ ] Understand Spring MultipartFile
+- [ ] Understand file validation and security
 
 ## 6.2 Document Backend
 
-- Implement Document entity
-    
-- Implement document-application association
-    
-- Define document metadata
-    
-- Configure document storage location
-    
-- Implement file upload
-    
-- Implement file retrieval
-    
-- Implement file download
-    
-- Implement document association with multiple applications
-    
-- Implement document version management
-    
-- Validate file types
-    
-- Validate file sizes
-    
-- Protect documents from unauthorized access
-    
+- [ ] Implement Document entity
+- [ ] Implement document-application association
+- [ ] Define document metadata
+- [ ] Configure document storage location
+- [ ] Implement file upload
+- [ ] Implement file retrieval
+- [ ] Implement file download
+- [ ] Implement document association with multiple applications
+- [ ] Implement document version management
+- [ ] Validate file types
+- [ ] Validate file sizes
+- [ ] Protect documents from unauthorized access
+- [ ] Implement document REST endpoints
 
 ## 6.3 File Lifecycle
 
-- Implement safe document deletion
-    
-- Prevent deletion of shared documents
-    
-- Handle orphaned document files
-    
-- Test document association and deletion scenarios
-    
+- [ ] Implement safe document deletion
+- [ ] Prevent deletion of shared documents
+- [ ] Handle orphaned document files
+
+## 6.4 Testing
+
+- [ ] Test document upload, retrieval and download
+- [ ] Test file type and size validation
+- [ ] Test document version management
+- [ ] Test document association with multiple applications
+- [ ] Test safe deletion of document associations
+- [ ] Test that shared physical files are not deleted while still referenced
+- [ ] Test unauthorized document access
 
 **Deliverable:** Functional document storage and management system.
-
-**Estimated effort:** 5–8 days
 
 ---
 
 # Phase 7 — Search, Filtering & Pagination
 
-**Status:** Not Started
+- [ ] Understand Spring Data JPA query methods
+- [ ] Understand JPQL
+- [ ] Understand Specifications and dynamic queries
+- [ ] Implement company search
+- [ ] Implement job title search
+- [ ] Implement status filtering
+- [ ] Implement date range filtering
+- [ ] Support combined filters
+- [ ] Implement sorting
+- [ ] Implement pagination
+- [ ] Verify user-specific query restrictions
 
-- Understand Spring Data JPA query methods
-    
-- Understand JPQL
-    
-- Understand Specifications and dynamic queries
-    
-- Implement company search
-    
-- Implement job title search
-    
-- Implement status filtering
-    
-- Implement date range filtering
-    
-- Support combined filters
-    
-- Implement sorting
-    
-- Implement pagination
-    
-- Test search and filtering
-    
-- Verify user-specific query restrictions
-    
+## 7.1 Testing
+
+- [ ] Test company and job title search
+- [ ] Test status and date range filtering
+- [ ] Test combined filters
+- [ ] Test sorting
+- [ ] Test pagination
+- [ ] Verify search results are restricted to the authenticated user
 
 **Deliverable:** Searchable and filterable application database.
-
-**Estimated effort:** 3–5 days
 
 ---
 
 # Phase 8 — Dashboard Backend
 
-**Status:** Not Started
+## 8.1 Dashboard Functionality
 
-- Define dashboard data requirements
-    
-- Implement application statistics
-    
-- Implement applications grouped by status
-    
-- Implement upcoming interviews retrieval
-    
-- Implement pending follow-ups retrieval
-    
-- Implement approaching deadlines retrieval
-    
-- Implement dashboard REST endpoints
-    
-- Verify calculations and user-specific results
-    
+- [ ] Define dashboard data requirements
+- [ ] Implement application statistics
+- [ ] Implement applications grouped by status
+- [ ] Implement upcoming interviews retrieval
+- [ ] Implement pending follow-ups retrieval
+- [ ] Implement approaching deadlines retrieval
+- [ ] Implement dashboard REST endpoints
 
-**Deliverable:** Dashboard REST API.
+## 8.2 Testing
 
-**Estimated effort:** 2–3 days
+- [ ] Test application statistics and status grouping
+- [ ] Test upcoming interviews retrieval
+- [ ] Test pending follow-ups retrieval
+- [ ] Test approaching deadlines retrieval
+- [ ] Verify calculations and user-specific results
 
----
+## 8.3 Backend Review & Documentation
 
-# Phase 9 — Testing & Backend Refinement
+- [ ] Review package structure
+- [ ] Review separation of concerns
+- [ ] Review exception handling
+- [ ] Review database queries
+- [ ] Review security configuration
+- [ ] Review technical debt
+- [ ] Update API documentation
+- [ ] Prepare backend README
 
-**Status:** Not Started
-
-## 9.1 Automated Testing
-
-- Write repository tests
-    
-- Write service unit tests
-    
-- Write controller integration tests
-    
-- Write validation tests
-    
-- Write security tests
-    
-- Test complete application workflows
-    
-- Test document handling
-    
-- Test deletion and relationship integrity
-    
-
-## 9.2 Backend Refinement
-
-- Review package structure
-    
-- Review separation of concerns
-    
-- Review exception handling
-    
-- Review database queries
-    
-- Review security configuration
-    
-- Review technical debt
-    
-- Update API documentation
-    
-- Prepare backend README
-    
-
-**Deliverable:** Tested and documented backend.
-
-**Estimated effort:** 4–6 days
+**Deliverable:** Tested and documented backend, including the Dashboard REST API.
 
 ---
 
-# Phase 10 — Frontend Development
+# Phase 9 — Frontend Development
 
-**Status:** Not Started
+## 9.1 Frontend Setup
 
-## 10.1 Frontend Setup
+- [ ] Create React application
+- [ ] Configure project structure
+- [ ] Configure API communication
+- [ ] Select a simple dashboard UI template
+- [ ] Configure frontend environment variables
 
-- Create React application
-    
-- Configure project structure
-    
-- Configure API communication
-    
-- Select a simple dashboard UI template
-    
-- Configure frontend environment variables
-    
+## 9.2 Authentication UI
 
-## 10.2 Authentication UI
+- [ ] Implement registration page
+- [ ] Implement login page
+- [ ] Implement logout functionality
+- [ ] Handle authentication state
+- [ ] Handle unauthorized responses
 
-- Implement registration page
-    
-- Implement login page
-    
-- Implement logout functionality
-    
-- Handle authentication state
-    
-- Handle unauthorized responses
-    
+## 9.3 Application Management UI
 
-## 10.3 Application Management UI
+- [ ] Implement application dashboard
+- [ ] Implement application listing
+- [ ] Implement application creation form
+- [ ] Implement application editing
+- [ ] Implement application details
+- [ ] Implement status updates
+- [ ] Implement Wishlist view
+- [ ] Implement search and filtering
 
-- Implement application dashboard
-    
-- Implement application listing
-    
-- Implement application creation form
-    
-- Implement application editing
-    
-- Implement application details
-    
-- Implement status updates
-    
-- Implement Wishlist view
-    
-- Implement search and filtering
-    
+## 9.4 Additional Features
 
-## 10.4 Additional Features
-
-- Implement interview management UI
-    
-- Implement follow-up management UI
-    
-- Implement document management UI
-    
-- Implement status history view
-    
-- Implement dashboard statistics
-    
-- Implement upcoming activity sections
-    
+- [ ] Implement interview management UI
+- [ ] Implement follow-up management UI
+- [ ] Implement document management UI
+- [ ] Implement status history view
+- [ ] Implement dashboard statistics
+- [ ] Implement upcoming activity sections
 
 **Deliverable:** Functional React frontend.
 
-**Estimated effort:** 8–12 days
-
 ---
 
-# Phase 11 — Integration & Finalization
+# Phase 10 — Integration & Finalization
 
-**Status:** Not Started
+## 10.1 Integration
 
-## 11.1 Integration
+- [ ] Connect frontend with backend
+- [ ] Verify authentication workflow
+- [ ] Verify complete job application workflow
+- [ ] Verify interview and follow-up workflows
+- [ ] Verify document upload and retrieval
+- [ ] Verify dashboard data
+- [ ] Test complete user experience
 
-- Connect frontend with backend
-    
-- Verify authentication workflow
-    
-- Verify complete job application workflow
-    
-- Verify interview and follow-up workflows
-    
-- Verify document upload and retrieval
-    
-- Verify dashboard data
-    
-- Test complete user experience
-    
+## 10.2 Final Review
 
-## 11.2 Final Review
-
-- Fix identified bugs
-    
-- Review security and validation
-    
-- Review application performance
-    
-- Update README
-    
-- Document installation and execution
-    
-- Prepare GitHub repository
-    
-- Prepare portfolio project showcase
-    
+- [ ] Fix identified bugs
+- [ ] Review security and validation
+- [ ] Review application performance
+- [ ] Update README
+- [ ] Document installation and execution
+- [ ] Prepare GitHub repository
+- [ ] Prepare portfolio project showcase
 
 **Deliverable:** Complete Personal Job Application Tracker.
 
-**Estimated effort:** 4–6 days
-
 ---
 
-# Phase 12 — Homelab Deployment (Future)
+# Phase 11 — Homelab Deployment (Future)
 
-**Status:** Future Scope
-
-- Prepare production configuration
-    
-- Containerize Spring Boot backend
-    
-- Configure Docker Compose for full application
-    
-- Configure persistent storage
-    
-- Configure production environment variables
-    
-- Review authentication and security settings
-    
-- Deploy to homelab
-    
-- Configure reverse proxy and HTTPS
-    
-- Test remote access
-    
+- [ ] Prepare production configuration
+- [ ] Containerize Spring Boot backend
+- [ ] Configure Docker Compose for full application
+- [ ] Configure persistent storage
+- [ ] Configure production environment variables
+- [ ] Review authentication and security settings
+- [ ] Deploy to homelab
+- [ ] Configure reverse proxy and HTTPS
+- [ ] Test remote access
 
 **Deliverable:** Self-hosted application.
 
@@ -595,34 +461,22 @@
 # Development Rules
 
 1. Work milestone by milestone and task by task.
-    
 2. Do not skip tasks without understanding and completing them.
-    
 3. Learn unfamiliar concepts before implementing them.
-    
 4. The developer writes the implementation; the mentor explains, guides and reviews.
-    
-5. Implement automated tests alongside features.
-    
+5. Implement automated tests alongside each feature.
 6. Use Git commits at meaningful checkpoints.
-    
 7. Update this roadmap whenever a task is completed.
-    
 8. Do not mark tasks complete before implementation and review.
-    
 9. Keep the PRD and this Roadmap as the project's source of truth.
-    
 10. Avoid unnecessary complexity and premature optimization.
-    
 
 ---
 
-# Progress Tracking
+# Development Context
 
-**Current Phase:** Phase 1 — Project Documentation
+**Next Task:** Prevent selecting inactive companies for new applications.
 
-**Next Task:** Complete and review the Roadmap.
+**Last Completed Git Commit:** `e4aa79a` (Phase 3 merged into `main`).
 
-**Last Completed Git Commit:** `2dade53`
-
-**Next Git Checkpoint:** Project documentation and Obsidian configuration.
+**Next Git Checkpoint:** Complete the agreed Phase 4 implementation checkpoint before committing.
