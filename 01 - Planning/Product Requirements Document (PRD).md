@@ -129,7 +129,33 @@ Public registration must not allow users to assign themselves privileged roles.
 
 The system must use Spring Security and an appropriate password hashing mechanism.
 
-## 4.2 Job Application Management
+## 4.2 Company Management
+
+Users must be able to maintain their own company catalog independently of job applications.
+
+Each company belongs to exactly one user. Users must only be able to view or manage companies they own.
+
+Company information:
+
+|Field|Required|
+|---|---|
+|Company Name|Yes|
+|Website|No|
+|Industry|No|
+|Location|No|
+|Active Status|Yes|
+
+Requirements:
+
+- Users must be able to create, view and update their companies.
+- Users must be able to deactivate and reactivate companies.
+- Company names must be unique per user, ignoring differences in letter case.
+- The system must prevent users from accessing or modifying another user's companies.
+- Inactive companies must not be selectable when creating new job applications.
+- Deactivating a company must not break its association with existing job applications.
+- A company associated with one or more job applications must not be permanently deleted.
+
+## 4.3 Job Application Management
 
 Users must be able to create, view, update and delete job application records.
 
@@ -137,7 +163,7 @@ Each application should contain:
 
 |Field|Required|
 |---|---|
-|Company|Yes|
+|Company|Yes — selected from the user's own company catalog|
 |Job Title|Yes|
 |Location|No|
 |Job URL|No|
@@ -152,7 +178,7 @@ Application Date is required when an opportunity transitions to APPLIED.
 
 Optional fields must not prevent a record from being created.
 
-## 4.3 Wishlist Management
+## 4.4 Wishlist Management
 
 Users must be able to save interesting job opportunities before submitting an application.
 
@@ -162,7 +188,7 @@ Users can record deadlines, company information and other available details.
 
 A wishlist entry must be convertible into an active application without creating a duplicate record.
 
-## 4.4 Application Status Management
+## 4.5 Application Status Management
 
 Supported statuses:
 
@@ -192,7 +218,7 @@ Every status transition must be recorded, including:
 
 The complete status history must remain available while the application record exists.
 
-## 4.5 Interview Management
+## 4.6 Interview Management
 
 Users must be able to create and manage multiple interviews associated with a job application.
 
@@ -238,7 +264,7 @@ Interview outcomes:
     
 - Cancelled.
 
-## 4.6 Follow-up Management
+## 4.7 Follow-up Management
 
 Users must be able to create and manage follow-up activities associated with job applications.
 
@@ -270,7 +296,7 @@ Supported types:
 
 Users must be able to record feedback received from recruiters or employers.
 
-## 4.7 Document Management
+## 4.8 Document Management
 
 Users must be able to upload, organize and associate documents with job applications.
 
@@ -310,7 +336,7 @@ Physical files will be stored outside the database. PostgreSQL will store docume
 
 Deleting an application must remove its document associations, but must not delete a physical file that is still associated with another application.
 
-## 4.8 Dashboard
+## 4.9 Dashboard
 
 The application must provide an overview of job search activity.
 
@@ -332,7 +358,7 @@ A simple, preferably ready-made UI template will be used.
 
 Development effort should focus on backend data retrieval and business logic rather than custom visual design.
 
-## 4.9 Search, Filtering and Sorting
+## 4.10 Search, Filtering and Sorting
 
 Users must be able to:
 
@@ -433,25 +459,26 @@ Remote access and production deployment are outside the initial deployment scope
 The initial functional release will include:
 
 1. User Registration and Authentication.
-    
-2. Job Application Management.
-    
-3. Wishlist Management.
-    
-4. Application Status Management and History.
-    
-5. Interview Management.
-    
-6. Follow-up Management.
-    
-7. Document Management.
-    
-8. Dashboard.
-    
-9. Search, Filtering, Sorting and Pagination.
-    
-10. Automated Testing.
 
+2. Company Management.
+
+3. Job Application Management.
+
+4. Wishlist Management.
+
+5. Application Status Management and History.
+
+6. Interview Management.
+
+7. Follow-up Management.
+
+8. Document Management.
+
+9. Dashboard.
+
+10. Search, Filtering, Sorting and Pagination.
+
+11. Automated Testing.
 The backend will be developed first, followed by the frontend.
 
 Spring Security is part of the MVP and not a deferred enhancement.
@@ -480,7 +507,11 @@ The project will be considered successful when:
 
 - Users can register and authenticate securely.
     
-- Users can manage their own job opportunities and applications.
+- Users can manage their own company catalog.
+    
+- Users can only access companies they own, and duplicate company names are prevented per user regardless of letter case.
+    
+- Users can manage their own job opportunities and applications, each associated with a company they own.
     
 - Recruitment progress can be tracked through status history.
     
