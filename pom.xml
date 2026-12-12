@@ -11,9 +11,11 @@
 	<groupId>dev.georgiadis</groupId>
 	<artifactId>personal-job-application-tracker</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
-	<url/>
+	<name>Personal Job Application Tracker</name>
+	<description>
+		A web application for managing and tracking job applications, built with Java and Spring Boot.
+	</description>
+	<url>https://github.com/george-georgiadis/personal-job-application-tracker</url>
 	<licenses>
 		<license/>
 	</licenses>
